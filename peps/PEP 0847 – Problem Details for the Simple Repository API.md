@@ -6,19 +6,25 @@ author:
 - William Woodruff <william@yossarian.net>
 - Zsolt Dollenstein <zsol.zsol@gmail.com>
 sponsor: Donald Stufft <donald@stufft.io>
-discussions_to: https://discuss.python.org/t/pep-847-problem-details-for-the-simple-repository-api/108996
-status: Draft
+discussions_to: https://discuss.python.org/t/108996
+status: Accepted
 type: Standards Track
 topic: Packaging
 created: 06-Aug-2026
 post_history:
-- '`29-Dec-2025 <https://discuss.python.org/t/pre-pep-discussion-rfc-9457-error-responses-for-package-registries/105453>`__'
-- '`10-Sep-2026 <https://discuss.python.org/t/pep-847-problem-details-for-the-simple-repository-api/108996>`__'
-python_status: Draft
+- '`29-Dec-2025 <https://discuss.python.org/t/105453>`__'
+- '`10-Sep-2026 <https://discuss.python.org/t/108996>`__'
+resolution: '`23-Nov-2026 <https://discuss.python.org/t/108996/31>`__'
+python_status: Accepted
 url: https://peps.python.org/pep-0847/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0847.rst
-source_commit: 297481fe3f616d33527af2bfc74dec28026c068a
+source_commit: fb94e25a21f1506dbbef6e9b9e4d8710de799a6d
 ---
+
+::: canonical-pypa-spec
+`packaging:simple-repository-api-error-responses`{.interpreted-text
+role="ref"}
+:::
 
 # Abstract
 

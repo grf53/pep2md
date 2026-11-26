@@ -3,18 +3,19 @@ pep: 671
 title: Syntax for late-bound function argument defaults
 author:
 - Chris Angelico <rosuav@gmail.com>
-discussions_to: https://mail.python.org/archives/list/python-ideas@python.org/thread/UVOQEK7IRFSCBOH734T5GFJOEJXFCR6A/
+discussions_to: https://discuss.python.org/t/pep-671-syntax-for-late-bound-function-argument-defaults/110297
 status: Draft
 type: Standards Track
 created: 24-Oct-2021
-python_version: '3.12'
+python_version: '3.17'
 post_history:
 - '`24-Oct-2021 <https://mail.python.org/archives/list/python-ideas@python.org/thread/KR2TMLPFR7NHDZCDOS6VTNWDKZQQJN3V/>`__'
 - '`01-Dec-2021 <https://mail.python.org/archives/list/python-ideas@python.org/thread/UVOQEK7IRFSCBOH734T5GFJOEJXFCR6A/>`__'
+- '`26-Nov-2026 <https://discuss.python.org/t/pep-671-syntax-for-late-bound-function-argument-defaults/110297>`__'
 python_status: Draft
 url: https://peps.python.org/pep-0671/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0671.rst
-source_commit: c0afd385039f4994c7f4f79a4fa8d6ede496b5c7
+source_commit: d26ebfe534e119b86accc0972a6aa4f0254667f8
 ---
 
 # Abstract
@@ -39,6 +40,7 @@ Currently-legal idioms for this include:
             hi = len(a)
 
     # Also well known: Use a unique custom sentinel object
+    # This could equivalently be sentinel("_USE_GLOBAL_DEFAULT")
     _USE_GLOBAL_DEFAULT = object()
     def connect(timeout=_USE_GLOBAL_DEFAULT):
         if timeout is _USE_GLOBAL_DEFAULT:
@@ -75,13 +77,14 @@ NOT the scope in which the function was defined (as are early-bound
 defaults). This allows the expression to refer to other arguments.
 
 Multiple late-bound arguments are evaluated from left to right, and can
-refer to previously-defined values. Order is defined by the function,
-regardless of the order in which keyword arguments may be passed.
+refer to previously-defined values. Order is defined by the function
+definition, regardless of the order in which keyword arguments may be
+passed.
 
-> def prevref(word=\"foo\", a=\>len(word), b=\>a//2): \# Valid def
-> selfref(spam=\>spam): \# UnboundLocalError def
-> spaminate(sausage=\>eggs + 1, eggs=\>sausage - 1): \# Confusing,
-> don\'t do this def frob(n=\>len(items), items=\[\]): \# See below
+    def prevref(word="foo", a=>len(word), b=>a//2): # Valid
+    def selfref(spam=>spam): # UnboundLocalError
+    def spaminate(sausage=>eggs + 1, eggs=>sausage - 1): # Don't do this
+    def frob(n=>len(items), items=[]): # Don't do this (but see below)
 
 Evaluation order is left-to-right; however, implementations MAY choose
 to do so in two separate passes, first for all passed arguments and
@@ -133,29 +136,18 @@ the subtleties, it is sufficient to cover the important distinction here
 
 # Interaction with other proposals
 
-`661`{.interpreted-text role="pep"} attempts to solve one of the same
-problems as this does. It seeks to improve the documentation of sentinel
-values in default arguments, where this proposal seeks to remove the
-need for sentinels in many common cases. `661`{.interpreted-text
-role="pep"} is able to improve documentation in arbitrarily complicated
-functions (it cites `traceback.print_exception` as its primary
-motivation, which has two arguments which must both-or-neither be
-specified); on the other hand, many of the common cases would no longer
-need sentinels if the true default could be defined by the function.
-Additionally, dedicated sentinel objects can be used as dictionary
-lookup keys, where `671`{.interpreted-text role="pep"} does not apply.
-
-A generic system for deferred evaluation has been proposed at times (not
-to be confused with `563`{.interpreted-text role="pep"} and
-`649`{.interpreted-text role="pep"} which are specific to annotations).
-While it may seem, on the surface, that late-bound argument defaults are
-of a similar nature, they are in fact unrelated and orthogonal ideas,
-and both could be of value to the language. The acceptance or rejection
-of this proposal would not affect the viability of a deferred evaluation
-proposal, and vice versa. (A key difference between generalized deferred
-evaluation and argument defaults is that argument defaults will always
-and only be evaluated as the function begins executing, whereas deferred
-expressions would only be realized upon reference.)
+A generic system for deferred evaluation has been proposed at times (in
+addition to [function
+annotations](https://docs.python.org/3/reference/compound_stmts.html#annotations)
+which can be evaluated lazily). While it may seem, on the surface, that
+late-bound argument defaults are of a similar nature, they are in fact
+unrelated and orthogonal ideas, and both could be of value to the
+language. The acceptance or rejection of this proposal would not affect
+the viability of a deferred evaluation proposal, and vice versa. (A key
+difference between generalized deferred evaluation and argument defaults
+is that argument defaults will always and only be evaluated as the
+function begins executing, whereas deferred expressions would only be
+realized upon reference.)
 
 # Implementation details
 
@@ -183,8 +175,17 @@ variables) pushes True onto the stack if the given local has a value,
 and False if not - meaning that it pushes False if LOAD_FAST or
 LOAD_DEREF would raise UnboundLocalError, and True if it would succeed.
 
-Out-of-order variable references are permitted as long as the referent
-has a value from an argument or early-bound default.
+Out-of-order variable references will succeed as long as the referent
+has a value from an argument or early-bound default. This is by accident
+rather than by intent, and should not be relied upon.
+
+(In order to make the test suite pass, `test_import` has been
+temporarily hacked, which won\'t be necessary to retain in the final
+version; and additionally, the namedtuple returned by
+`inspect.getfullargspec` now has two more members, which will break any
+code that unpacks this tuple into seven variables. This is not a core
+part of the specification and can be revisited as an implementation
+detail.)
 
 ## Costs
 
@@ -197,14 +198,14 @@ should be all that are incurred:
   to see if late-bound defaults exist.
 
 These costs are expected to be minimal (on 64-bit Linux, this increases
-all function objects from 152 bytes to 168), with virtually no run-time
+all function objects from 168 bytes to 184), with virtually no run-time
 cost when late-bound defaults are not used.
 
 ## Backward incompatibility
 
 Where late-bound defaults are not used, behaviour should be identical.
-Care should be taken if Ellipsis is found, as it may not represent
-itself, but beyond that, tools should see existing code unchanged.
+Tools that process function signatures will likely need to support the
+new behaviour but will continue to work for all early-bound defaults.
 
 # References
 

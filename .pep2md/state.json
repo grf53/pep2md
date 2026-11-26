@@ -2,7 +2,7 @@
   "source": "github-http",
   "repo_url": "https://github.com/python/peps.git",
   "branch": "main",
-  "head_commit": "af21ad1e51fe60aaa3fa2f48392ab4cecfd5fd58",
+  "head_commit": "ac73c707527739e76c6d9c279c250d375fe66a2c",
   "pep_sha": {
     "1": "596f68e19abf6eae6626930e56e8784918f4cc83",
     "2": "92649bd6d046664f6b4cab4e912f1b3398166fbb",
@@ -493,7 +493,7 @@
     "668": "d53dceb81f8f2265abbcac415ad246505dab7fd7",
     "669": "83f27ec0f71408855cafd876838ea5052adbc094",
     "670": "f97168c4121a2434fe4e970feed18f7d0fdba45b",
-    "671": "c0afd385039f4994c7f4f79a4fa8d6ede496b5c7",
+    "671": "d26ebfe534e119b86accc0972a6aa4f0254667f8",
     "672": "5beaf9ff5cdb4b4f34e9e7cfc9165606c3f59060",
     "673": "5244cefeeb987ae74510fcce41077040ae13374d",
     "674": "9d933aa0abfaba30b24a401c71c6ca57f5f375e8",

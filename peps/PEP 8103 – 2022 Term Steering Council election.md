@@ -13,7 +13,7 @@ created: 04-Oct-2021
 python_status: Final
 url: https://peps.python.org/pep-8103/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8103.rst
-source_commit: 053f933979309ec8d3403d886d324b60bcef9b93
+source_commit: 64e605be609ff4421a2e2ff968f3d9f86cf095e7
 ---
 
 # Abstract
@@ -32,7 +32,7 @@ coadminister the election.
 
 # Schedule
 
-There will be a two-week nomination period, followed by a two-week vote.
+There was a two-week nomination period, followed by a two-week vote.
 
 The nomination period was: November 1, 2021 through November 16, 2021
 12:00 UTC (The end of November 15, 2021 [Anywhere on
@@ -41,7 +41,7 @@ Earth](https://www.ieee802.org/16/aoe.html)). As announced on
 and took place on
 [discuss.python.org](https://discuss.python.org/c/core-dev/steering-council-nominations).
 
-The voting period is: December 1, 2021 12:00 UTC through December 16,
+The voting period was: December 1, 2021 12:00 UTC through December 16,
 2021 12:00 UTC (The end of December 15, 2021 [Anywhere on
 Earth](https://www.ieee802.org/16/aoe.html)).
 
@@ -83,17 +83,16 @@ is determined as described in `PEP 13 <13#membership>`{.interpreted-text
 role="pep"} and implemented via the software at
 [python/voters](https://github.com/python/voters)[^1].
 
-Ballots will be distributed based on the [The Python Voter Roll for this
+Ballots were distributed based on the [The Python Voter Roll for this
 election](https://github.com/python/voters/blob/master/voter-files/)
 [^2].
 
 While this file is not public as it contains private email addresses,
-the [Complete Voter Roll](#complete-voter-roll) by name will be made
-available when the roll is created.
+the [Complete Voter Roll](#complete-voter-roll) by name is available.
 
 # Election Implementation
 
-The election will be conducted using the [Helios Voting
+The election was conducted using the [Helios Voting
 Service](https://heliosvoting.org).
 
 ## Configuration

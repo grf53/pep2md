@@ -11,7 +11,7 @@ created: 08-Nov-2022
 python_status: Final
 url: https://peps.python.org/pep-8104/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8104.rst
-source_commit: 1643d14a31ce50855af17fface83a1c68d901111
+source_commit: 53a6af93494d55e6668dad5654ac9ca222287389
 ---
 
 # Abstract
@@ -29,7 +29,7 @@ Infrastructure, Ee Durbin, to administer the election.
 
 # Schedule
 
-There will be a two-week nomination period, followed by a two-week vote.
+There was a two-week nomination period, followed by a two-week vote.
 
 The nomination period was: November 14, 2022 through [November 28, 2022
 AoE](https://www.timeanddate.com/worldclock/fixedtime.html?msg=Python+Steering+Council+nominations+close&iso=20221129T00&p1=3399)[^1].
@@ -72,17 +72,17 @@ is determined as `described in PEP 13 <13#membership>`{.interpreted-text
 role="pep"} and implemented via the software at
 [python/voters](https://github.com/python/voters) [^3].
 
-Ballots will be distributed based on the the [Python Voter
+Ballots were distributed based on the [Python Voter
 Roll](https://github.com/python/voters/blob/master/voter-files/)[^4] for
 this election.
 
 While this file is not public as it contains private email addresses,
-the [Complete Voter Roll](#complete-voter-roll) by name will be made
-available when the roll is created.
+the [Complete Voter Roll](#complete-voter-roll) is available with a list
+of all eligible voters by name.
 
 # Election Implementation
 
-The election will be conducted using the [Helios Voting
+The election was conducted using the [Helios Voting
 Service](https://heliosvoting.org).
 
 ## Configuration

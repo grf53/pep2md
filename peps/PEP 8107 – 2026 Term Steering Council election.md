@@ -11,7 +11,7 @@ created: 21-Oct-2025
 python_status: Final
 url: https://peps.python.org/pep-8107/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8107.rst
-source_commit: c6eade4448d4473e914dfd98bb233cc7c01d379d
+source_commit: e9c21d1ee1c3df5134d3ac60747a46b753fcd919
 ---
 
 # Abstract
@@ -29,7 +29,7 @@ Infrastructure, Ee Durbin, to administer the election.
 
 # Schedule
 
-There was be a two-week nomination period, followed by a two-week vote.
+There was a two-week nomination period, followed by a two-week vote.
 
 The nomination period was: November 10, 2025 through [November 24, 2025
 AoE](https://www.timeanddate.com/worldclock/fixedtime.html?msg=Python+Steering+Council+nominations+close&iso=20251125T00&p1=3399)[^1].
@@ -68,17 +68,17 @@ is determined as `described in PEP 13 <13#membership>`{.interpreted-text
 role="pep"} and implemented via the software at
 [python/voters](https://github.com/python/voters) [^3].
 
-Ballots will be distributed based on the [Python Voter
+Ballots were distributed based on the [Python Voter
 Roll](https://github.com/python/voters/blob/master/voter-files/)[^4] for
 this election.
 
 While this file is not public as it contains private email addresses,
-the [Complete Voter Roll](#complete-voter-roll) by name will be made
-available when the roll is created.
+the [Complete Voter Roll](#complete-voter-roll) is available with a list
+of all eligible voters by name.
 
 # Election Implementation
 
-The election will be conducted using the
+The election was conducted using the
 [BetterVoting](https://bettervoting.com) service.
 
 :::: attention
@@ -86,7 +86,7 @@ The election will be conducted using the
 Attention
 :::
 
-This election will be the first to use [Multi-winner Bloc
+This election was the first to use [Multi-winner Bloc
 STAR](https://www.starvoting.org/multi_winner) voting as [approved by
 the core team](https://discuss.python.org/t/64971) and
 [codified](https://github.com/python/peps/pull/3958/files) into

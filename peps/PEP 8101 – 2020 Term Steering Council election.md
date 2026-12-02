@@ -12,7 +12,7 @@ created: 16-Nov-2019
 python_status: Final
 url: https://peps.python.org/pep-8101/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8101.rst
-source_commit: 7bf55a8a60333782baff3c41ff7cdb01d3d4f5c2
+source_commit: b367a7a28da1d10576bce2221dc3cc9e74f19485
 ---
 
 # Abstract
@@ -33,7 +33,7 @@ election.
 
 # Schedule
 
-There will be a two-week nomination period, followed by a two-week vote.
+There was a two-week nomination period, followed by a two-week vote.
 
 The nomination period was: November 1, 2019 through November 16, 2019
 12:00 UTC (The end of November 15, 2019 [Anywhere on
@@ -42,7 +42,7 @@ Earth](http://www.ieee802.org/16/aoe.html)). As announced on
 and took place on
 [discuss.python.org](https://discuss.python.org/t/about-the-steering-council-nominations-category/2459).
 
-The voting period is: December 1, 2019 12:00 UTC through December 16,
+The voting period was: December 1, 2019 12:00 UTC through December 16,
 2019 12:00 UTC (The end of December 15, 2019 [Anywhere on
 Earth](http://www.ieee802.org/16/aoe.html)).
 
@@ -82,7 +82,7 @@ Withdrawn nominations:
 
 All active Python core team members are eligible to vote.
 
-Ballots will be distributed based on the [The Python Voter Roll for this
+Ballots were distributed based on the [The Python Voter Roll for this
 election](https://github.com/python/voters/blob/master/voter-files/2019-12-01-2020-python-steering-council-election.csv)
 [^1].
 
@@ -91,7 +91,7 @@ the [Complete Voter Roll](#complete-voter-roll) by name is available.
 
 # Election Implementation
 
-The election will be conducted using the [Helios Voting
+The election was conducted using the [Helios Voting
 Service](https://heliosvoting.org).
 
 ## Configuration

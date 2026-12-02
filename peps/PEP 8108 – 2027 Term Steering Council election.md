@@ -10,7 +10,7 @@ created: 09-Nov-2026
 python_status: Active
 url: https://peps.python.org/pep-8108/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8108.rst
-source_commit: 57d513831a8246028d823bcc1ff4c7d6f5e5038c
+source_commit: 826e6dd567e20d5c75afe96892f345ef856ff2c0
 ---
 
 # Abstract
@@ -28,10 +28,9 @@ Nicholson, to administer the election.
 
 # Schedule
 
-There will be a two-week nomination period, followed by a two-week vote.
+There was a two-week nomination period, followed by a two-week vote.
 
-The nomination period will be: November 16, 2026 through [November 30,
-2026
+The nomination period was: November 16, 2026 through [November 30, 2026
 AoE](https://www.timeanddate.com/worldclock/fixedtime.html?msg=Python+Steering+Council+nominations+close&iso=20261201T00&p1=3399)[^1].
 
 The voting period will be: December 2, 2026 through [December 16, 2026
@@ -44,7 +43,24 @@ a core team member, they may nominate themselves.
 
 Nominees (in alphabetical order by first name):
 
-- TBD
+- [Dino
+  Viehland](https://discuss.python.org/t/steering-council-nomination-dino-viehland-2027-term/110292)
+- [Emma
+  Smith](https://discuss.python.org/t/steering-council-nomination-emma-smith-2027-term/110261)
+- [Michael
+  Droettboom](https://discuss.python.org/t/steering-council-nomination-michael-droettboom-2027-term/110162)
+- [Paul
+  Ganssle](https://discuss.python.org/t/steering-council-nomination-paul-ganssle-2027-term/110265)
+- [Peter
+  Bierma](https://discuss.python.org/t/steering-council-nomination-peter-bierma-2027-term/110315)
+- [Savannah
+  Ostrowski](https://discuss.python.org/t/steering-council-nomination-savannah-ostrowski-2027-term/110223)
+- [Thomas
+  Wouters](https://discuss.python.org/t/steering-council-nomination-thomas-wouters-2027-term/110262)
+- [Yury
+  Selivanov](https://discuss.python.org/t/steering-council-nomination-yury-selivanov-2027-term/110281)
+- [Zach
+  Ware](https://discuss.python.org/t/steering-council-nomination-zach-ware-2027-term/110296)
 
 Withdrawn nominations:
 
@@ -91,11 +107,15 @@ Election Description:
 
 Candidates (add each candidate):
 
-- TBD
-- TBD
-- TBD
-- TBD
-- TBD
+- Dino Viehland
+- Emma Smith
+- Michael Droettboom
+- Paul Ganssle
+- Peter Bierma
+- Savannah Ostrowski
+- Thomas Wouters
+- Yury Selivanov
+- Zach Ware
 
 Voting Method: `Basic Multi-Winner`
 
@@ -185,7 +205,115 @@ The full vote counts are as follows:
 ## Active Python core developers
 
 ``` text
-TBD
+Adam Turner
+Alex Gaynor
+Alex Waygood
+Alexander Belopolsky
+Alyssa Coghlan
+Ammar Askar
+Andrew Svetlov
+Antoine Pitrou
+Armin Ronacher
+Barney Gale
+Barry Warsaw
+Batuhan Taskaya
+Benjamin Peterson
+Berker Peksağ
+Brandt Bucher
+Brett Cannon
+Brian Curtin
+Bénédikt Tran
+C.A.M. Gerlach
+CF Bolz-Tereick
+Carl Meyer
+Carol Willing
+Cheryl Sabella
+Chris Eibl
+Chris Withers
+Christian Heimes
+Cody Maloney
+Dennis Sweeney
+Diego Russo
+Dino Viehland
+Donghee Na
+Emily Morehouse
+Emma Smith
+Eric Snow
+Eric V. Smith
+Erlend Egeberg Aasland
+Ethan Furman
+Ezio Melotti
+Facundo Batista
+Filipe Laíns
+Giampaolo Rodolà
+Gregory P. Smith
+Guido van Rossum
+Hood Chatham
+Hugo van Kemenade
+Hynek Schlawack
+Inada Naoki
+Irit Katriel
+Itamar Oren
+Ivan Levkivskyi
+Jason R. Coombs
+Jelle Zijlstra
+Jeremy Hylton
+Jeremy Kloth
+Joannah Nanjekye
+Julien Palard
+Karthikeyan Singaravelan
+Ken Jin
+Kirill Podoprigora
+Kumar Aditya
+Kushal Das
+Larry Hastings
+Lisa Roach
+Lysandros Nikolaou
+Malcolm Smith
+Marc-André Lemburg
+Mariatta
+Mark Shannon
+Matt Page
+Meador Inge
+Michael Droettboom
+Nathan Goldbaum
+Ned Batchelder
+Ned Deily
+Neil Schemenauer
+Nikita Sobolev
+Pablo Galindo
+Paul Ganssle
+Paul Moore
+Peter Bierma
+Petr Viktorin
+Pieter Eendebak
+Pradyun Gedam
+R. David Murray
+Raymond Hettinger
+Ronald Oussoren
+Russell Keith-Magee
+Sam Gross
+Sandro Tosi
+Savannah Ostrowski
+Senthil Kumaran
+Sergey Miryanov
+Serhiy Storchaka
+Seth Larson
+Shantanu Jain
+Stan Ulbrych
+Stefan Behnel
+Terry Jan Reedy
+Thomas Wouters
+Tian Gao
+Tim Golden
+Tomas Roun
+Trent Nelson
+Victor Stinner
+Vinay Sajip
+Xiang Zhang
+Yury Selivanov
+Zachary Ware
+Łukasz Langa
 ```
 
 # Copyright

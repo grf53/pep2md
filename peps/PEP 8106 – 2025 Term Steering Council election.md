@@ -11,7 +11,7 @@ created: 21-Oct-2024
 python_status: Final
 url: https://peps.python.org/pep-8106/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8106.rst
-source_commit: a6edbf232de6e16e6b01e77d6c3370baa4048101
+source_commit: 32551bc27a18d40f3e87f6879aef0b46d03a2529
 ---
 
 # Abstract
@@ -71,7 +71,7 @@ is determined as `described in PEP 13 <13#membership>`{.interpreted-text
 role="pep"} and implemented via the software at
 [python/voters](https://github.com/python/voters) [^3].
 
-Ballots were distributed based on the the [Python Voter
+Ballots were distributed based on the [Python Voter
 Roll](https://github.com/python/voters/blob/master/voter-files/)[^4] for
 this election.
 

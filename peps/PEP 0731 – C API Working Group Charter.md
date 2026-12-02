@@ -20,7 +20,7 @@ resolution: https://discuss.python.org/t/pep-731-c-api-working-group-charter/361
 python_status: Active
 url: https://peps.python.org/pep-0731/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0731.rst
-source_commit: 5eff7f475224b1e629caa49d0e2e06dd70318893
+source_commit: 563b843b9e3796b20a72ced307ef11e9f4604eb9
 ---
 
 # Abstract
@@ -104,7 +104,6 @@ The members of the working group are:
 - Erlend Aasland
 - Petr Viktorin
 - Serhiy Storchaka
-- Steve Dower
 - Victor Stinner
 
 ## Mandate

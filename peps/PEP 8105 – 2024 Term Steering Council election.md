@@ -11,7 +11,7 @@ created: 23-Oct-2023
 python_status: Final
 url: https://peps.python.org/pep-8105/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8105.rst
-source_commit: fb74a10ed1db3d6162c4af4cc5ff36bef01a2c9a
+source_commit: 56e4f10c84ee1b600615e5135b00c444d94ccd00
 ---
 
 # Abstract
@@ -71,7 +71,7 @@ is determined as `described in PEP 13 <13#membership>`{.interpreted-text
 role="pep"} and implemented via the software at
 [python/voters](https://github.com/python/voters) [^3].
 
-Ballots were be distributed based on the the [Python Voter
+Ballots were distributed based on the [Python Voter
 Roll](https://github.com/python/voters/blob/master/voter-files/)[^4] for
 this election.
 
@@ -81,7 +81,7 @@ of all eligible voters by name.
 
 # Election Implementation
 
-The election was be conducted using the [Helios Voting
+The election was conducted using the [Helios Voting
 Service](https://heliosvoting.org).
 
 ## Configuration
@@ -136,7 +136,7 @@ Results from the initial election were combined with the results from
 the extended election. Only voters who **DID NOT** cast ballots in the
 initial election were able to vote.
 
-The election was be conducted using the [Helios Voting
+The election was conducted using the [Helios Voting
 Service](https://heliosvoting.org).
 
 ## Configuration

@@ -4,7 +4,7 @@ title: Stable ABI for the Future
 author:
 - Steve Dower <steve.dower@python.org>
 discussions_to: https://discuss.python.org/t/104073
-status: Draft
+status: Withdrawn
 type: Standards Track
 requires:
 - '703'
@@ -14,11 +14,20 @@ created: 19-Sep-2025
 python_version: '3.15'
 post_history:
 - '`30-Sep-2025 <https://discuss.python.org/t/104073>`__'
-python_status: Draft
+python_status: Withdrawn
 url: https://peps.python.org/pep-0809/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0809.rst
-source_commit: 39c14a6c383e53caf0080b00f32b3811548995d0
+source_commit: 4b82e6fb89ebfe6f12535e6c67964ab129453f4a
 ---
+
+::: withdrawn
+This PEP has been withdrawn. `803`{.interpreted-text role="pep"}
+provides the chosen implementation for the immediate need that prompted
+this proposal. It does not necessarily preclude this proposal from being
+made in the future. The author provides full permission for anyone to
+take over this PEP or make a new proposal based on it without
+attribution or collaboration.
+:::
 
 # Abstract
 

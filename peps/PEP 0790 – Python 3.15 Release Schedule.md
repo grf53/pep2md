@@ -11,7 +11,7 @@ python_version: '3.15'
 python_status: Active
 url: https://peps.python.org/pep-0790/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0790.rst
-source_commit: 601f5d5640151b68f25d3aa66187c3bd2a43fc89
+source_commit: 1323f06b498b65462cd66b70eced86ab2a87606e
 ---
 
 # Abstract
@@ -61,10 +61,10 @@ Actual:
 
 - 3.15.1: Wednesday, 2026-10-21
 - 3.15.2: Monday, 2026-10-26
+- 3.15.3: Tuesday, 2026-12-08
 
 Expected:
 
-- 3.15.3: Tuesday, 2026-12-08
 - 3.15.4: Tuesday, 2027-02-02
 - 3.15.5: Tuesday, 2027-04-06
 - 3.15.6: Tuesday, 2027-06-01

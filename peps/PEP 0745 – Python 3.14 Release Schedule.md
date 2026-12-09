@@ -11,7 +11,7 @@ python_version: '3.14'
 python_status: Active
 url: https://peps.python.org/pep-0745/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0745.rst
-source_commit: adea0457d13006077a99e60a8f655fd6af10b940
+source_commit: c93f86ebb44593893d44ec3c5438a6dae53da76e
 ---
 
 # Abstract
@@ -69,10 +69,10 @@ Actual:
 - 3.14.8: Thursday, 2026-10-01
 - 3.14.9: Wednesday, 2026-10-21
 - 3.14.10: Monday, 2026-10-26
+- 3.14.11: Tuesday, 2026-12-08
 
 Expected:
 
-- 3.14.11: Tuesday, 2026-12-08
 - 3.14.12: Tuesday, 2027-02-02
 - 3.14.13: Tuesday, 2027-04-06
 - 3.14.14: Tuesday, 2027-06-01

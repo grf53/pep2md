@@ -20,7 +20,7 @@ resolution: '`16-Apr-2026 <https://discuss.python.org/t/pep-772-packaging-counci
 python_status: Accepted
 url: https://peps.python.org/pep-0772/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0772.rst
-source_commit: be6b0dc5e7a7992433d33406c6950eda1a2951f7
+source_commit: e8b590ee110719b627bdea86b8c06cddec2cdc79
 ---
 
 # Abstract
@@ -489,7 +489,7 @@ must agree. To that end, the authors will submit this PEP
       4550](https://github.com/python/peps/pull/4550/files).
     - Resolution from [PSF Board 2025-08-13
       minutes](https://www.python.org/psf/records/board/minutes/2025-08-13/#new-business).
-    - **Resolved** that the Python Software Foundation authorizes the
+    - **RESOLVED** that the Python Software Foundation authorizes the
       creation of a Packaging Council as described in the draft of PEP
       772 as published on 12 December 2025 with the following
       clarification: The Python Steering Council (PSC) is the final
@@ -498,8 +498,8 @@ must agree. To that end, the authors will submit this PEP
       for the Packaging Council. Approved, 10-0-0.
     - Requested language added in [PR
       4872](https://github.com/python/peps/pull/4872/files).
-    - Resolution link TBD; resolution provided via email at time of
-      writing.
+    - Resolution from [PSF Board 2026-03-11
+      minutes](https://www.python.org/psf/records/board/minutes/2026-03-11/#new-business).
 2.  for a vote on the pypa-committers mailing list, in accordance with
     the process outlined in `609`{.interpreted-text role="pep"}
     - This was voted on, as \"endorsing the acceptance of PEP 772\",

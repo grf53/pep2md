@@ -8,7 +8,7 @@ author:
 - Jaime Rodríguez-Guerra <jaime.rogue@gmail.com>
 - Michael Sarahan <msarahan@gmail.com>
 discussions_to: https://discuss.python.org/t/103891
-status: Draft
+status: Deferred
 type: Standards Track
 topic: Packaging
 requires:
@@ -16,11 +16,19 @@ requires:
 created: 03-Sep-2025
 post_history:
 - '`22-Sep-2025 <https://discuss.python.org/t/103891>`__'
-python_status: Draft
+python_status: Deferred
 url: https://peps.python.org/pep-0804/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0804.rst
-source_commit: 9439bf9901f7be7594df3c9686e79e99f7d40bad
+source_commit: 484160d2962c21867c73631c83b7fac00e8d6de6
 ---
+
+# PEP Deferral
+
+This PEP has been deferred to allow `725`{.interpreted-text role="pep"}
+to proceed independently, without standardizing a dependency name
+mapping mechanism at this stage. See the [conclusion of the Dec 1st 2026
+Python Packaging Council Office Hours
+session](https://discuss.python.org/t/pep-725-specifying-external-dependencies-in-pyproject-toml-round-2/103890/106).
 
 # Abstract
 

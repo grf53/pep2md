@@ -15,7 +15,7 @@ post_history:
 python_status: Draft
 url: https://peps.python.org/pep-0671/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0671.rst
-source_commit: dbf85679a074a4f6dd44bbe9e28a1259a59f1d62
+source_commit: bd0caaf2e3ebf2dff32ec45f01bc8dfe134111e9
 ---
 
 # Abstract
@@ -98,6 +98,7 @@ alternate spellings are similarly plausible. The following spellings
 were considered:
 
     def bisect(a, hi=>len(a)):
+    def bisect(a, hi??=len(a)):
     def bisect(a, hi:=len(a)):
     def bisect(a, hi?=len(a)):
     def bisect(a, @hi=len(a)):
@@ -107,6 +108,11 @@ were considered:
 Since default arguments behave largely the same whether they\'re early
 or late bound, the chosen syntax `hi=>len(a)` is deliberately similar to
 the existing early-bind syntax.
+
+The spelling `??=`, paralleling PEP 824\'s `None`-coalescing operators,
+gives a sense of \"it\'s been omitted so use this instead\". However, it
+does carry the potential implication that `None` would result in the
+default being used. This spelling would make a viable alternative.
 
 One reason for rejection of the `:=` syntax is its behaviour with
 annotations. Annotations go before the default, so in all syntax
@@ -124,12 +130,50 @@ They also tend to the verbose when applied to multiple parameters. Use
 of keywords within parameter lists is as yet unprecedented. Thus only
 spellings involving symbols have been seriously considered.
 
+# Late bound defaults and type hints
+
+One of the warts of early bound defaults is that, in order to construct
+a new object each time, the declared default value has to be different
+from the intended data type. For example, this will fail type checks:
+
+    def foo[T](x: list[T] = None) -> None:
+        x = x if x is not None else []
+        ...
+
+The simplest solution is to accept None as a parameter, which is a
+change to the API:
+
+    def foo[T](x: list[T] | None = None) -> None:
+        x = x if x is not None else []
+        ...
+
+In order to avoid this, a clunky system of overloads is needed:
+
+    from typing import overload
+    @overload
+    def foo[T](x: list[T]) -> None:  ...
+    @overload
+    def foo[T]() -> None: ...
+    def foo[T](x: list[T] | None = None) -> None:
+        x = x if x is not None else []
+        ...
+
+In contrast, with late-bound defaults, you can simply write:
+
+    def foo[T](x: list[T] => []) -> None:
+        ...
+
+This gives the clean API, the clean syntax, and full type checker
+correctness, without compromises. And this is a clear advantage for even
+such a simple example; the benefits only compound when there are more
+arguments.
+
 # How to Teach This
 
-Early-bound default arguments should always be taught first, as they are
-the simpler and more efficient way to evaluate arguments. Building on
-them, late bound arguments are broadly equivalent to code at the top of
-the function:
+Early-bound default arguments should be taught first, as they are the
+simpler and more efficient way to evaluate arguments. Building on them,
+late bound arguments are broadly equivalent to code at the top of the
+function:
 
     def add_item(item, target=>[]):
 

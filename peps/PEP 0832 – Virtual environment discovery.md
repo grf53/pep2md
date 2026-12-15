@@ -4,7 +4,7 @@ title: Virtual environment discovery
 author:
 - Brett Cannon <brett@python.org>
 discussions_to: https://discuss.python.org/t/106998
-status: Draft
+status: Accepted
 type: Standards Track
 topic: Packaging
 created: 19-Jan-2026
@@ -14,11 +14,16 @@ post_history:
 - '`31-Jul-2026 <https://discuss.python.org/t/106998/148>`__'
 - '`10-Aug-2026 <https://discuss.python.org/t/106998/155>`__'
 - '`08-Sep-2026 <https://discuss.python.org/t/106998/178>`__'
-python_status: Draft
+resolution: '`02-Dec-2026 <https://discuss.python.org/t/106998/216>`__'
+python_status: Accepted
 url: https://peps.python.org/pep-0832/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0832.rst
-source_commit: 52810456da3630d046c314cd0b406ffbf0438f6f
+source_commit: 302e8b59d7ce524679ff38299ad185ae01ec6587
 ---
+
+::: canonical-pypa-spec
+`packaging:virtual-environments`{.interpreted-text role="ref"}
+:::
 
 # Abstract
 

@@ -5,25 +5,50 @@ author:
 - Marc Mueller
 sponsor: Guido van Rossum <guido@python.org>
 discussions_to: https://discuss.python.org/t/pep-824-none-coalescing-operators/109161
-status: Draft
+status: Final
 type: Standards Track
 created: 20-Sep-2026
 python_version: '3.16'
 post_history:
 - '`22-Sep-2026 <https://discuss.python.org/t/pep-824-none-coalescing-operators/109161>`__'
 - '`01-Nov-2026 <https://discuss.python.org/t/pep-824-none-coalescing-operators/109161/74>`__'
-python_status: Draft
+resolution: '`24-Nov-2026 <https://discuss.python.org/t/pep-824-none-coalescing-operators/109161/93>`__'
+python_status: Final
 url: https://peps.python.org/pep-0824/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0824.rst
-source_commit: ca7730370ad6b44fbd2f1b5fb4054f00a828d07f
+source_commit: 68e08cccd12ad76d4e638beec7ca8b88848501aa
 ---
+
+::: canonical-doc
+`py3.16:??`{.interpreted-text role="ref"}
+:::
+
+# Acceptance Notice {#824-acceptance-notice}
+
+The Steering Council has accepted the PEP on the condition that the
+`??=` operator is removed.
+
+> We see value in `??` as an explicit way to express a fallback for
+> `None`. We think it stands on its own as an operator, making the
+> operation easy to identify when reading an expression. Although
+> introducing special syntax for `None` represents a change in Python\'s
+> mental model, we believe there is value in this focused use.
+>
+> However, it does not mean that an assignment form is also justified.
+> Syntax additions need to offer a clear benefit to readers, and SC
+> members remain unconvinced that `??=` sufficiently improves code
+> readability. We also raised the lack of a corresponding `or=` operator
+> as a concern during our discussion.
+
+See [the full
+post](https://discuss.python.org/t/pep-824-none-coalescing-operators/109161/93).
+The original proposal including the \"`None`-coalescing\" assignment
+operator `??=` can be viewed
+`here <824-original-proposal>`{.interpreted-text role="ref"}.
 
 # Abstract
 
-This PEP proposes adding two new operators.
-
-- The \"`None`-coalescing\" operator `??`
-- The \"`None`-coalescing assignment\" operator `??=`
+This PEP proposes adding the \"`None`-coalescing\" operator `??`.
 
 The general idea is to provide a conditional operator, similar to `or`,
 which instead of truthiness, checks for `None` values.
@@ -32,37 +57,29 @@ The \"`None`-coalescing\" operator evaluates the left-hand side, checks
 whether it is `not None`, and if not, returns the result. If the value
 is `None`, the right-hand side is evaluated and returned.
 
-The \"`None`-coalescing assignment\" operator will only assign the
-right-hand side to the left-hand side if the left-hand side evaluates to
-`None`.
-
-They are roughly equivalent to:
+It is roughly equivalent to:
 
 ``` python
 # a ?? b
 _t if ((_t := a) is not None) else b
-
-# a ??= b
-if a is None:
-    a = b
 ```
 
 # Motivation
 
 First officially proposed over ten years ago in (the now deferred)
-`505`{.interpreted-text role="pep"}, the idea to add `None`-coalescing
-operators has been along for some time now, discussed at length in
+`505`{.interpreted-text role="pep"}, the idea to add a `None`-coalescing
+operator has been along for some time now, discussed at length in
 numerous threads, most recently in [^1] and[^2]. This PEP aims to
 capture the current state of discussion and proposes a specification for
 addition to the Python language. In contrast to `505`{.interpreted-text
-role="pep"}, it will only focus on the two `None`-coalescing operators.
-See the [Deferred Ideas](#deferred-ideas) section for more details.
+role="pep"}, it will only focus on the `None`-coalescing operator. See
+the [Deferred Ideas](#deferred-ideas) section for more details.
 
-`None`-coalescing operators are not a new invention. Several other
+The `None`-coalescing operator is not a new invention. Several other
 modern programming languages have so called \"`null` coalescing\"
 operators, including TypeScript[^3], ECMAScript (a.k.a. JavaScript)
-[^4][^5], C#[^6], Dart[^7][^8], Swift[^9], Kotlin[^10], PHP[^11][^12]
-and more.
+[^4], C#[^5], Dart[^6][^7], Swift[^8], Kotlin[^9], PHP[^10][^11] and
+more.
 
 The general idea is to provide a conditional operator, similar to `or`,
 which instead of truthiness, checks for `None` values.
@@ -92,7 +109,7 @@ def show_user_age(user: User):
 Though the intent is clear, it is quite verbose. The target name has to
 be repeated multiple times just to be able to assign a default value to
 the target variable. It is possible to write this in a more concise form
-using an if-expression. However, that has its own issues.
+using a conditional expression. However, that has its own issues.
 
 ``` python
 def show_user_age(user: User):
@@ -119,50 +136,6 @@ def show_user_age(user: User):
     print(f"The user age is {age}")
 ```
 
-## Overwrite `None` values
-
-Sometimes it might be necessary to assign a fallback value inside an
-object. To do so, the expression is usually written twice. Once for the
-`is None` check, and again for the assignment.
-
-``` python
-def fix_user_name(user: User):
-    if user.name is None:
-        user.name = "unknown"
-```
-
-Using the \"`None`-coalesce assignment\" operator `??=` helps to avoid
-repeating the expression. Especially for more complex once, this will
-make it easier to read and write.
-
-``` py824
-def fix_user_name(user: User):
-    user.name ??= "unknown"
-```
-
-## Defaults for function arguments
-
-Function argument defaults are evaluated in the parent scope. That is a
-common issue in cases where the default value is a mutable object or
-depends on the function context itself. In these cases, a typical
-solution is to allow `None` as argument and assign the fallback value
-inside the function itself.
-
-``` python
-def show_user_name(user: User | None):
-    if user is None:
-        user = create_default_user()
-    print(f"The user name is {user.name}")
-```
-
-This could be rewritten as:
-
-``` py824
-def show_user_name(user: User | None):
-    user ??= create_default_user()
-    print(f"The user name is {user.name}")
-```
-
 # Specification
 
 ## The `None`-coalescing operator
@@ -177,7 +150,7 @@ right-hand side expression is evaluated and returned instead.
 _t if ((_t := a) is not None) else b
 ```
 
-### Chaining {#spec-chaining}
+### Chaining {#824-spec-chaining}
 
 An expression like `a ?? b ?? c ?? d` evaluates its subexpressions (`a`,
 `b`, etc.) from left to right until it finds a value that is not `None`
@@ -231,78 +204,16 @@ disjunction:
     | conjunction
 ```
 
-## The `None`-coalescing assignment operator
-
-The `??=` operator is added. It performs a conditional assignment. As
-such it will first evaluate the left-hand side and check that the value
-is `None` and only then evaluate and assign the result from the
-right-hand side. If the first value is `not None`, the evaluation and
-assignment of the right-hand side are skipped.
-
-``` python
-# a ??= b
-if a is None:
-    a = b
-```
-
-This has the same effect as `a = a ?? b`, except that there is no
-assignment when `a` is not `None`.
-
-### Subexpression caching
-
-Subexpressions on the left-hand side are only evaluated once before
-being cached. This is similar to augmented assignments.
-
-``` python
-# a.b.c ??= d
-if (_t1 := a.b).c is None:
-    _t1.c = d
-
-# func().var[other()] ??= x
-if (_t2 := func().var)[(_t3 := other())] is None:
-    _t2[_t3] = x
-```
-
-### AST changes
-
-A new `BoolAssign` AST node is added. Similar to `AugAssign`, it stores
-a `target` and `value` expression as well as the boolean operator
-`Coalesce`.
-
-``` ASDL
-stmt = ...
-    | AugAssign(expr target, operator op, expr value)
-    | BoolAssign(expr target, boolop op, expr value)
-```
-
-### Grammar changes
-
-A new `??=` token is added. Additionally, the `assignment` rule is
-extended to include the \"`None`-coalesce assignment\".
-
-``` PEG
-assignment:
-    | NAME ':' expression ['=' annotated_rhs]
-    | ('(' single_target ')'
-        | single_subscript_attribute_target) ':' expression ['=' annotated_rhs]
-    | (star_targets '=')+ annotated_rhs !'=' [TYPE_COMMENT]
-    | single_target augassign ~ annotated_rhs
-    | single_target boolassign ~ annotated_rhs
-
-boolassign:
-    | '??='
-```
-
 # Backwards Compatibility
 
 Existing programs will continue to run as is. So far code which used
-either `??` or `??=` raised a `SyntaxError`.
+`??` raised a `SyntaxError`.
 
 # Security Implications
 
 There are no new security implications from this proposal.
 
-# How to Teach This {#pep0824-how-to-teach}
+# How to Teach This {#824-how-to-teach}
 
 ## Prerequisites
 
@@ -325,14 +236,7 @@ when the key is missing or its value is `None`. By contrast,
 `d.get(key, make_default())` always evaluates `make_default()`, and
 still returns `None` when the key is present with a `None` value.
 
-The `??=` operator is the conditional assignment operator derived from
-`??`. `a ??= b` has the same effect as `a = a ?? b`, except that there
-is no assignment when `a` is not `None`. Like augmented assignment, it
-evaluates the target only once. For example, in `a[index()] ??= b`,
-`index()` is called only once. The right-hand side is evaluated only
-when the target\'s value is `None`.
-
-## Chaining {#how-to-chaining}
+## Chaining {#824-how-to-chaining}
 
 An expression like `a ?? b ?? c ?? d` evaluates its subexpressions (`a`,
 `b`, etc.) from left to right until it finds a value that is not `None`
@@ -356,26 +260,6 @@ parentheses when mixing `??` with `and` or `or`.
 This is useful when you find yourself writing expressions like
 `a if a is not None else b` a lot. It can also replace `a if a else b`
 and `a or b` when a `None` check is intended: use `a ?? b` for either.
-
-The `??=` operator is handy for providing defaults for arguments. For
-example:
-
-``` python
-def add_default_user(users: list[User] | None = None) -> list[User]:
-    if users is None:
-        users = []
-    users.append(create_default_user())
-    return users
-```
-
-This can be compacted to:
-
-``` py824
-def add_default_user(users: list[User] | None = None) -> list[User]:
-    users ??= []
-    users.append(create_default_user())
-    return users
-```
 
 ## When not to use
 
@@ -403,26 +287,10 @@ is therefore merely meant as a suggestion.
 |                       |                     | unknown\"             |
 +-----------------------+---------------------+-----------------------+
 
-### `None`-coalescing assignment operator
-
-+-------------------------+---------------------+-------------------------+
-| Code                    | Pattern             | Example                 |
-+=========================+=====================+=========================+
-| ``` py824               | \"if \... is None,  | \"`if` user dot name    |
-| user.name ??= "unknown" | assign \...\"       | `is None`, `assign`     |
-| ```                     |                     | unknown\"               |
-|                         +---------------------+-------------------------+
-|                         | \"assign \... to    | \"`assign` unknown `to` |
-|                         | \... if None\"      | user dot name           |
-|                         |                     | `if None`\"             |
-+-------------------------+---------------------+-------------------------+
-
 # Reference Implementation
 
-A reference implementation is available at
-<https://github.com/cdce8p/cpython/tree/pep824-none-coalescing-operators>.
-An online demo can be tested at
-<https://pep823-and-pep824-demo.pages.dev/>.
+After this PEP was accepted, the implementation was tracked in [CPython
+issue gh-162540](https://github.com/python/cpython/issues/162540).
 
 # Deferred Ideas
 
@@ -430,19 +298,10 @@ An online demo can be tested at
 
 `505`{.interpreted-text role="pep"} also suggest the addition of the
 \"`None`-aware access\" operators `?.` and `?[ ]`. As the
-\"`None`-coalescing\" operators have their own use cases, the
-\"`None`-aware access\" operators were moved into a separate document,
-see `823`{.interpreted-text role="pep"}. Both proposals can be adopted
+\"`None`-coalescing\" operator has its own use cases, the \"`None`-aware
+access\" operators were moved into a separate document, see
+`823`{.interpreted-text role="pep"}. Both proposals can be adopted
 independently of each other, though they do work well together.
-
-## Other conditional assignment operators
-
-While this PEP is focused on the \"`None`-coalescing assignment\"
-operator, it is worth pointing out that the logic behind it could easily
-be extended to cover `and=` / `or=`. This would match the existing
-conditional assignment operators `&&=` and `||=` in other programming
-languages such as ECMAScript (a.k.a. JavaScript)[^13] [^14], Ruby[^15]
-and Perl[^16].
 
 ## Add `operator.coalesce`
 
@@ -452,13 +311,6 @@ module. This was deferred since the other boolean operators `and` and
 `operator.and_`{.interpreted-text role="py:func"} and
 `operator.or_`{.interpreted-text role="py:func"} exist but those map to
 the binary operations `&` and `|`.
-
-## Add a combined `??:=` operator
-
-Another idea was to add an operator which combines `??=` and `:=` into
-one: `??:=`. It could be used like an assignment expression but would
-only assign values if the target is `None`. This is outside the scope of
-this PEP.
 
 # Rejected Ideas
 
@@ -481,15 +333,6 @@ benefits. There is no established short name for it, so while ideas like
 `otherwise` could be added, they do not convey an inherent meaning and
 for that reason do not provide an immediate advantage. In contrast, the
 `??` operator is well-known from other major programming languages.
-
-Lastly, using a (soft-) keyword for the \"`None`-coalescing assignment\"
-operator poses additional questions and readability concerns.
-
-``` py824
-a = otherwise b
-
-a otherwise= b
-```
 
 ## Add `??` as a binary operator
 
@@ -528,10 +371,10 @@ Looking at the other modern programming languages which have \"`null`
 coalescing\" operators, two options for the precedence emerge.
 
 1.  A precedence between binary and comparison operators as seen in both
-    Swift[^17] and Kotlin[^18] for their \"Nil-Coalescing\" and
+    Swift[^12] and Kotlin[^13] for their \"Nil-Coalescing\" and
     \"Elvis\" operators respectively.
-2.  A precedence between the logical OR and conditional / ternary
-    operators, see C#[^19], Dart[^20] and PHP[^21]. JS / TS[^22] is
+2.  A precedence between the logical `OR` and conditional / ternary
+    operators, see C#[^14], Dart[^15] and PHP[^16]. JS / TS[^17] is
     similar, though parentheses are required when mixing `??` with
     either `||` or `&&`. (See the next [section]() for more details on
     that.)
@@ -592,7 +435,7 @@ condition is met \-- but developers are likely to add parentheses on
 their own anyway just to make it more obvious. A larger ecosystem trend
 can also be seen in the increasing prevalence of linter and
 auto-formatter rules requiring or outright adding parentheses for
-boolean expressions automatically, e.g. for Ruff RUF021[^23].
+boolean expressions automatically, e.g. for Ruff `RUF021`[^18].
 
 Furthermore, strict enforcement would add a new special case compared to
 `and` and `or` which would need to be thought and remembered every time
@@ -606,30 +449,6 @@ operator either. Even for assignment expressions which almost always
 require parentheses, it is not a strict enforcement but rather a
 necessity created by the low precedence of `:=`.
 
-## Add `??=` as `AugAssign`
-
-`505`{.interpreted-text role="pep"} also suggested to add `??=` as an
-`AugAssign` node.
-
-So far `AugAssign` is only used for binary operators, including `??=`
-which is a conditional assignment operator would therefore be confusing.
-Furthermore, `AugAssign` statements always evaluate the left- **and**
-right-hand side, without any short-circuiting. This is a major
-difference compared to \"`None`-coalescing\" assignments.
-
-## Make `??=` atomic
-
-It was proposed to make the \"`None`-coalescing\" assignment operator
-atomic to avoid race conditions when different threads try to use `??=`
-on the same target. As the operator first checks if the left-hand side
-evaluates to `None` before assigning a value, it is possible that two
-threads see `None` and try to overwrite one another.
-
-This was rejected since other operators with multiple steps, for example
-`+=`, are not atomic either. In cases where race conditions are an
-issue, existing synchronization primitives like locks should be used
-instead.
-
 ## Add protocol to customize coalesce behavior
 
 It was discussed to make the coalesce behavior customizable via a
@@ -641,20 +460,27 @@ always immediately obvious if a value will be truthy, especially
 considering that objects can define a custom
 `object.__bool__`{.interpreted-text role="py:meth"} method.
 
+## Add `None`-coalescing assignment operator
+
+An earlier version also proposed the addition of a \"`None`-coalescing
+assignment\" operator `??=`. The operator was
+[rejected](#824-acceptance-notice) by the Steering Council and
+subsequently removed from the PEP. The original proposal can be viewed
+`here <824-original-proposal>`{.interpreted-text role="ref"}.
+
 # Common objections
 
 ## Just use a conditional expression
 
-The \"`None`-coalescing\" operators can be considered syntactic sugar
-for existing conditional expressions and statements. As such some
-questioned whether they would add anything meaningful to the language as
-a whole.
+The \"`None`-coalescing\" operator can be considered syntactic sugar for
+existing conditional expressions and statements. As such some questioned
+whether they would add anything meaningful to the language as a whole.
 
 As shown in the [Motivation](#motivation) section, there are clear
-benefits to using the \"`None`-coalescing\" operators. To summarize them
+benefits to using the \"`None`-coalescing\" operator. To summarize them
 again:
 
-- They help avoid repeating the variable expression or having to
+- It helps avoid repeating the variable expression or having to
   introduce a temporary variable.
 - Clear control flow, no more `if ... is not None else ...` and the
   inverse `if ... is None else ...` in the same code blocks, reducing
@@ -676,7 +502,7 @@ It is certainly true that new language features affect how the language
 as a whole develops. Therefore any changes should be considered
 carefully. However, just because `None` represents an anti-pattern for
 some, has not prevented the community as a whole from using it
-extensively. Rather the lack of \"`None`-coalescing\" operators has
+extensively. Rather the lack of a \"`None`-coalescing\" operator has
 stopped developers from writing concise expressions and instead often
 leads to more complex code which is more difficult to read than
 necessary, see the [Motivation](#motivation) section for more details.
@@ -687,10 +513,9 @@ Some mentioned that `None` is not special enough to warrant dedicated
 operators.
 
 \"`None`-coalescing\" operators have been added to a number of other
-modern programming languages. Furthermore, adding `??` and `??=` is
-something which was suggested numerous times since
-`505`{.interpreted-text role="pep"} was first proposed over ten years
-ago.
+modern programming languages. Furthermore, adding `??` is something
+which was suggested numerous times since `505`{.interpreted-text
+role="pep"} was first proposed over ten years ago.
 
 In Python `None` is frequently used to indicate the absence of something
 better or a missing value. As such it is common to look specifically for
@@ -721,28 +546,19 @@ In general though, `None` will still be preferred if a sentinel is
 needed, simply because it already exists for that exact purpose and is
 easier to use.
 
-## Late-bound function argument defaults
-
-Some suggested `671`{.interpreted-text role="pep"}, currently in draft
-and last updated 2022, might be a better solution for the problem
-describe in [Defaults for function
-arguments](#defaults-for-function-arguments). While it arguably could be
-helpful in some cases, using the syntax suggested in
-`671`{.interpreted-text role="pep"} here just shifts the responsibility
-upstream because the function signature itself would need to be changed.
-Instead of `user: User | None` as argument, it would be
-`user: User => create_default_user()`. It would be up to the caller now
-to make sure `None` is never passed to the function and the argument is
-omitted instead.
-
-`671`{.interpreted-text role="pep"} cannot help though with other use
-cases like overwriting `None` values inside an object, as shown in
-[Overwrite None values](#overwrite-none-values).
-
 # Footnotes
 
 # Change History
 
+- 15-Dec-2026:
+  - Removed the `??=` operator following the
+    [decision](#824-acceptance-notice) of the Steering Council. Added it
+    as a [rejected idea](#add-none-coalescing-assignment-operator)
+    instead. The original proposal can be viewed
+    `here <824-original-proposal>`{.interpreted-text role="ref"}.
+  - Replaced [Reference implementation](#reference-implementation) with
+    link to issue tracking the implementation in CPython. Removed link
+    to online demo.
 - 04-Nov-2026:
   - Updated [Add ?? as a binary operator](#add-as-a-binary-operator) and
     added [Use different precedence for
@@ -751,14 +567,19 @@ cases like overwriting `None` values inside an object, as shown in
     or](#require-parentheses-when-mixing-with-and-and-or) as rejected
     ideas.
 - 31-Oct-2026:
-  - Added section on [Chaining](#spec-chaining) to the specification.
-  - Added [Add operator.coalesce](#add-operator.coalesce) and [Add a
-    combined ??:= operator](#add-a-combined-operator) as deferred ideas.
+  - Added section on [Chaining](#824-spec-chaining) to the
+    specification.
+  - Added [Add operator.coalesce](#add-operator.coalesce) as deferred
+    idea.
   - Added [Add protocol to customize coalesce
     behavior](#add-protocol-to-customize-coalesce-behavior) as rejected
     idea.
-- 20-Oct-2026: Turned `pep0824-how-to-teach`{.interpreted-text
-  role="ref"} into a mini-tutorial.
+- 20-Oct-2026: Turned `824-how-to-teach`{.interpreted-text role="ref"}
+  into a mini-tutorial.
+
+# Appendices
+
+- `824-original-proposal`{.interpreted-text role="ref"}
 
 # Copyright
 
@@ -778,58 +599,43 @@ CC0-1.0-Universal license, whichever is more permissive.
 [^4]: JavaScript: Nullish coalescing operator (??)
     (<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing>)
 
-[^5]: JavaScript: Nullish coalescing assignment (??=)
-    (<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_assignment>)
-
-[^6]: C# Reference: ?? and ??= operators
+[^5]: C# Reference: ?? and ??= operators
     (<https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator>)
 
-[^7]: Dart: Conditional expressions
+[^6]: Dart: Conditional expressions
     (<https://dart.dev/language/operators#conditional-expressions>)
 
-[^8]: Dart: Assignment operators
+[^7]: Dart: Assignment operators
     (<https://dart.dev/language/operators#assignment-operators>)
 
-[^9]: Swift: Nil-Coalescing Operator
+[^8]: Swift: Nil-Coalescing Operator
     (<https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators/#Nil-Coalescing-Operator>)
 
-[^10]: Kotlin: Elvis operator
+[^9]: Kotlin: Elvis operator
     (<https://kotlinlang.org/docs/null-safety.html#elvis-operator>)
 
-[^11]: PHP: Null Coalesce Operator
+[^10]: PHP: Null Coalesce Operator
     (<https://wiki.php.net/rfc/isset_ternary>)
 
-[^12]: PHP: Null Coalescing Assignment Operator
+[^11]: PHP: Null Coalescing Assignment Operator
     (<https://wiki.php.net/rfc/null_coalesce_equal_operator>)
 
-[^13]: JavaScript: Logical AND assignment (&&=)
-    (<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_AND_assignment>)
-
-[^14]: JavaScript: Logical OR assignment (\|\|=)
-    (<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_OR_assignment>)
-
-[^15]: Ruby: Abbreviated Assignment
-    (<https://ruby-doc.org/3.2/syntax/assignment_rdoc.html#label-Abbreviated+Assignment>)
-
-[^16]: Perl: Assignment Operators
-    (<https://perldoc.perl.org/perlop#Assignment-Operators>)
-
-[^17]: Swift Operator precedence
+[^12]: Swift Operator precedence
     (<https://www.programiz.com/swift-programming/operator-precedence-associativity>)
 
-[^18]: Kotlin: Precedence
+[^13]: Kotlin: Precedence
     (<https://kotlinlang.org/grammar/#expressions>)
 
-[^19]: C# Reference: Operator precedence
+[^14]: C# Reference: Operator precedence
     (<https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/#operator-precedence>)
 
-[^20]: Dart: Operators (<https://dart.dev/language/operators>)
+[^15]: Dart: Operators (<https://dart.dev/language/operators>)
 
-[^21]: PHP: Operator precedence
+[^16]: PHP: Operator precedence
     (<https://www.php.net/manual/en/language.operators.precedence.php>)
 
-[^22]: JavaScript: Operator precedence
+[^17]: JavaScript: Operator precedence
     (<https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Operator_precedence#table>)
 
-[^23]: Ruff: parenthesize-chained-operators (RUF021)
+[^18]: Ruff: parenthesize-chained-operators (RUF021)
     (<https://docs.astral.sh/ruff/rules/parenthesize-chained-operators/>)

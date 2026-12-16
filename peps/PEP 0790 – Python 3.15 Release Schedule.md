@@ -11,7 +11,7 @@ python_version: '3.15'
 python_status: Active
 url: https://peps.python.org/pep-0790/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0790.rst
-source_commit: 1323f06b498b65462cd66b70eced86ab2a87606e
+source_commit: 9352930ecc1e40a0374d8cc83875bf33163deaea
 ---
 
 # Abstract
@@ -22,7 +22,7 @@ This document describes the development and release schedule for Python
 # Release manager and crew
 
 - 3.15 release manager: Hugo van Kemenade
-- Windows installers: Steve Dower
+- Windows installers: vacant
 - Mac installers: Ned Deily
 - Documentation: Julien Palard
 

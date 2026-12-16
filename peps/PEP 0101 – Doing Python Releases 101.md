@@ -12,7 +12,7 @@ replaces: '102'
 python_status: Active
 url: https://peps.python.org/pep-0101/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0101.rst
-source_commit: b57b871ebe48426f6376b34ab53a62da902b5caa
+source_commit: bba2b0afbc52a856682e00172dcb9f83ee9ff735
 ---
 
 # Abstract
@@ -140,7 +140,7 @@ release. The roles and their current experts are:
   - Hugo van Kemenade \<hugo@python.org\> (FI)
   - Thomas Wouters \<thomas@python.org\> (NL)
   - Pablo Galindo Salgado \<pablogsal@python.org\> (UK)
-- WE = Windows - Steve Dower \<steve.dower@python.org\>
+- WE = Windows - vacant
 - ME = Mac - Ned Deily \<nad@python.org\> (US)
 
 :::: note

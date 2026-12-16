@@ -11,7 +11,7 @@ python_version: '3.16'
 python_status: Active
 url: https://peps.python.org/pep-0826/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0826.rst
-source_commit: 27392ce857f92e641a74cc874c1564c02243c1e8
+source_commit: 67dde6d11814f58cf8e1d728bb6d7d2c9a827734
 ---
 
 # Abstract
@@ -22,7 +22,7 @@ This document describes the development and release schedule for Python
 # Release manager and crew
 
 - 3.16 release manager: Savannah Ostrowski
-- Windows installers: Steve Dower
+- Windows installers: vacant
 - Mac installers: Ned Deily
 - Documentation: Julien Palard
 

@@ -11,7 +11,7 @@ python_version: '3.14'
 python_status: Active
 url: https://peps.python.org/pep-0745/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0745.rst
-source_commit: c93f86ebb44593893d44ec3c5438a6dae53da76e
+source_commit: e54c148524456b33832d4dd9cb50f4c656568ade
 ---
 
 # Abstract
@@ -22,7 +22,7 @@ This document describes the development and release schedule for Python
 # Release manager and crew
 
 - 3.14 release manager: Hugo van Kemenade
-- Windows installers: Steve Dower
+- Windows installers: vacant
 - Mac installers: Ned Deily
 - Documentation: Julien Palard
 

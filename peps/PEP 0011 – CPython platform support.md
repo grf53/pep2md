@@ -16,7 +16,7 @@ post_history:
 python_status: Active
 url: https://peps.python.org/pep-0011/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0011.rst
-source_commit: b4686d118b259264c5782abf0567d3593123af38
+source_commit: 70c7e6c980343e096fe5c2386723832d4d7353ec
 ---
 
 # Abstract
@@ -99,7 +99,7 @@ first release candidate, it will be listed as unsupported in this PEP.
   Target Triple               Notes                Contacts
   --------------------------- -------------------- ------------------------------------------------------
   aarch64-unknown-linux-gnu   glibc, clang         Victor Stinner, Gregory P. Smith
-  aarch64-pc-windows-msvc                          Steve Dower, Diego Russo, Chris Eibl
+  aarch64-pc-windows-msvc                          Diego Russo, Chris Eibl
   wasm32-unknown-wasip3       WASI SDK, Wasmtime   Brett Cannon, Michael Droettboom, Savannah Ostrowski
   x86_64-apple-darwin         macOS, clang         Sam Gross, Barry Warsaw, Ronald Oussoren
   x86_64-unknown-linux-gnu    glibc, clang         Victor Stinner, Gregory P. Smith

@@ -18,7 +18,7 @@ post_history:
 python_status: Active
 url: https://peps.python.org/pep-0001/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0001.rst
-source_commit: 596f68e19abf6eae6626930e56e8784918f4cc83
+source_commit: 20903873d4ef3225f8889862bf7739c47f41f5f6
 ---
 
 # What is a PEP?
@@ -282,7 +282,7 @@ As soon as a PEP number has been assigned and the draft PEP is committed
 to the [PEP repository](https://github.com/python/peps), a discussion
 thread for the PEP should be created to provide a central place to
 discuss and review its contents, and the PEP should be updated so that
-the `Discussions-To` header links to it.
+the `Post-History` header links to it.
 
 The PEP authors (or sponsor, if applicable) may select any reasonable
 venue for the discussion, so long as the following criteria are met:
@@ -292,8 +292,9 @@ venue for the discussion, so long as the following criteria are met:
   parties can participate.
 - The discussion is subject to the [Python Community Code of
   Conduct](https://www.python.org/psf/conduct/).
-- A direct link to the current discussion thread is provided in the PEP
-  under the `Discussions-To` header.
+- A direct link to the current discussion thread is provided in the PEP.
+  By default, this is the last link in the `Post-History` header, unless
+  a `Discussions-To` header is given.
 
 The [PEPs category](https://discuss.python.org/c/peps/) of the [Python
 Discourse](https://discuss.python.org/) is the preferred choice for most
@@ -310,13 +311,13 @@ can advise them accordingly.
 If a PEP undergoes a significant re-write or other major, substantive
 changes to its proposed specification, a new thread should typically be
 created in the chosen venue to solicit additional feedback. If this
-occurs, the `Discussions-To` link must be updated and a new
-`Post-History` entry added pointing to this new thread.
+occurs, a new `Post-History` entry must be added pointing to this new
+thread, and the `Discussions-To` link, if present, must be updated.
 
 If it is not chosen as the discussion venue, a brief announcement post
 should be made to the [PEPs
 category](https://discuss.python.org/c/peps/) with at least a link to
-the rendered PEP and the `Discussions-To` thread when the draft PEP is
+the rendered PEP and the discussion thread when the draft PEP is
 committed to the repository and if a major-enough change is made to
 trigger a new thread.
 
@@ -655,7 +656,7 @@ Title: <pep title>
 Author: <list of authors' names and optionally, email addrs>
 * Sponsor: <name of sponsor>
 * PEP-Delegate: <PEP delegate's name>
-Discussions-To: <URL of current canonical discussion thread>
+* Discussions-To: <URL of current canonical discussion thread>
 Status: <Draft | Active | Accepted | Provisional | Deferred | Rejected |
          Withdrawn | Final | Superseded>
 Type: <Standards Track | Informational | Process>
@@ -707,10 +708,12 @@ It contains a URL that should point to an email message or other web
 resource where the pronouncement about (i.e. approval or rejection of)
 the PEP is made.*
 
-The Discussions-To header provides the URL to the current canonical
-discussion thread for the PEP. For email lists, this should be a direct
-link to the thread in the list\'s archives, rather than just a mailto:
-or hyperlink to the list itself.
+The optional `Discussions-To` header provides the URL to the current
+canonical discussion thread for the PEP. If omitted, the last link in
+the `Post-History` header is used instead and shown as `Discussions-To`
+in the rendered PEP. For email lists, this should be a direct link to
+the thread in the list\'s archives, rather than just a mailto: or
+hyperlink to the list itself.
 
 The Type header specifies the type of PEP: Standards Track,
 Informational, or Process.
@@ -721,7 +724,7 @@ the existing topics.
 
 The Created header records the date that the PEP was assigned a number,
 while Post-History is used to record the dates of and corresponding URLs
-to the Discussions-To threads for the PEP, with the former as the linked
+to the discussion threads for the PEP, with the former as the linked
 text, and the latter as the link target. Both sets of dates should be in
 `dd-mmm-yyyy` format, e.g. `14-Aug-2001`.
 
@@ -758,9 +761,8 @@ there are no constraints on the names used in files.
 Draft PEPs are freely open for discussion and proposed modification, at
 the discretion of the authors, until submitted to the Steering Council
 or PEP-Delegate for review and resolution. Substantive content changes
-should generally be first proposed on the PEP\'s discussion thread
-listed in its `Discussions-To` header, while copyedits and corrections
-can be submitted as a [GitHub
+should generally be first proposed on the PEP\'s discussion thread,
+while copyedits and corrections can be submitted as a [GitHub
 issue](https://github.com/python/peps/issues) or [GitHub pull
 request](https://github.com/python/peps/pulls). PEP authors with write
 access to the PEP repository can update the PEPs themselves by using
@@ -882,6 +884,9 @@ Resources:
 
 # Change History
 
+- 2026-12-01
+  - Made the `Discussions-To` header optional: when omitted, it is
+    derived from the last link in the `Post-History` header.
 - 2026-02-02
   - Added an optional `Change History` section for PEPs, for summarizing
     changes when updating the `Post-History` header.

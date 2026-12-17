@@ -14,7 +14,7 @@ post_history:
 python_status: Active
 url: https://peps.python.org/pep-0012/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0012.rst
-source_commit: 4ff2527f7946262a2bdb326435421b08f4572cf3
+source_commit: bda1afcac012c5afe1ee7754a4c859bb5df263a9
 ---
 
 :::: note
@@ -89,14 +89,12 @@ directions below.
 - If none of the authors are Python core developers, include a Sponsor
   header with the name of the core developer sponsoring your PEP.
 
-- Add the direct URL of the PEP\'s canonical discussion thread (on e.g.
-  Python-Dev, Discourse, etc) under the Discussions-To header. If the
-  thread will be created after the PEP is submitted as an official
-  draft, it is okay to just put \"Pending\" initially, but remember to
-  update the PEP with the URL as soon as the PEP is successfully merged
-  to the PEPs repository and you create the corresponding discussion
-  thread. See `PEP 1 <1#discussing-a-pep>`{.interpreted-text role="pep"}
-  for more details.
+- You can usually omit the `Discussions-To` header: the rendered PEP
+  will show the last link in the `Post-History` as the canonical
+  discussion thread. Only add an explicit `Discussions-To` if the
+  canonical discussion thread is not the last one linked in
+  `Post-History`. See `PEP 1 <1#discussing-a-pep>`{.interpreted-text
+  role="pep"} for more details.
 
 - Change the Status header to \"Draft\".
 
@@ -132,8 +130,9 @@ directions below.
 
 - Post-History can be \'Pending\' for now; you\'ll add dates and
   corresponding links to this header each time you post your PEP to the
-  designated discussion forum (and update the Discussions-To header with
-  said link, as above). For each thread, use the date (in the
+  designated discussion forum. The last link is shown as the PEP\'s
+  canonical discussion thread, unless there is an explicit
+  Discussions-To header. For each thread, use the date (in the
   `DD-MMM-YYYY` format) as the linked text, and insert the URLs inline
   as anonymous reST [hyperlinks](#hyperlinks), with commas in between
   each posting.
@@ -181,7 +180,7 @@ Title: [...]
 Author: [Full Name <email at example.com>]
 Sponsor: *[Full Name <email at example.com>]
 PEP-Delegate:
-Discussions-To: [URL]
+Discussions-To: *[URL]
 Status: Draft
 Type: [Standards Track | Informational | Process]
 Topic: *[Governance | Packaging | Release | Typing]

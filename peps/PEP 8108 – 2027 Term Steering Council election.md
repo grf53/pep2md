@@ -3,14 +3,14 @@ pep: 8108
 title: 2027 Term Steering Council election
 author:
 - Seth Larson <seth@python.org>
-status: Active
+status: Final
 type: Informational
 topic: Governance
 created: 09-Nov-2026
-python_status: Active
+python_status: Final
 url: https://peps.python.org/pep-8108/
 source_path: https://github.com/python/peps/blob/main/peps/pep-8108.rst
-source_commit: 826e6dd567e20d5c75afe96892f345ef856ff2c0
+source_commit: 972a1f0af7812b8b9031a8d8a2b79d1b24ffbe4c
 ---
 
 # Abstract
@@ -33,7 +33,7 @@ There was a two-week nomination period, followed by a two-week vote.
 The nomination period was: November 16, 2026 through [November 30, 2026
 AoE](https://www.timeanddate.com/worldclock/fixedtime.html?msg=Python+Steering+Council+nominations+close&iso=20261201T00&p1=3399)[^1].
 
-The voting period will be: December 2, 2026 through [December 16, 2026
+The voting period was: December 2, 2026 through [December 16, 2026
 AoE](https://www.timeanddate.com/worldclock/fixedtime.html?msg=Python+Steering+Council+voting+closes&iso=20261217T00&p1=3399)[^2].
 
 # Candidates
@@ -73,20 +73,20 @@ is determined as `described in PEP 13 <13#membership>`{.interpreted-text
 role="pep"} and implemented via the software at
 [python/voters](https://github.com/python/voters) [^3].
 
-Ballots will be distributed based on the [Python Voter
+Ballots were distributed based on the [Python Voter
 Roll](https://github.com/python/voters/blob/master/voter-files/)[^4] for
 this election.
 
 While this file is not public as it contains private email addresses,
-the [Complete Voter Roll](#complete-voter-roll) by name will be made
-available when the roll is created.
+the [Complete Voter Roll](#complete-voter-roll) is available with a list
+of all eligible voters by name.
 
 # Election Implementation
 
-The election will be conducted using the
+The election was conducted using the
 [BetterVoting](https://bettervoting.com) service.
 
-This election will use [Multi-winner Bloc
+This election used [Multi-winner Bloc
 STAR](https://www.starvoting.org/multi_winner) voting as [approved by
 the core team](https://discuss.python.org/t/64971) and
 [codified](https://github.com/python/peps/pull/3958/files) into
@@ -178,27 +178,90 @@ voting methods, only ranked voting methods.
 
 # Results
 
-Of NN eligible voters, MM cast ballots.
+Of 111 eligible voters, 89 cast ballots.
 
 The five winners are:
 
-- TBD
-- TBD
-- TBD
-- TBD
-- TBD
+- Savannah Ostrowski
+- Thomas Wouters
+- Emma Smith
+- Yury Selivanov
+- Dino Viehland
 
 No conflict of interest as defined in `13`{.interpreted-text role="pep"}
-were observed.
+was observed.
 
 The full vote counts are as follows:
 
-  ----------------------------------------
-  Candidate               Votes Received
-  ----------------------- ----------------
-  TBD                     
+  -------------------------------------
+  Candidate               Total stars
+  ----------------------- -------------
+  Savannah Ostrowski      341
 
-  ----------------------------------------
+  Thomas Wouters          303
+
+  Yury Selivanov          287
+
+  Emma Smith              273
+
+  Dino Viehland           243
+
+  Michael Droettboom      232
+
+  Paul Ganssle            231
+
+  Zach Ware               230
+
+  Peter Bierma            154
+  -------------------------------------
+
+## Tabulation steps
+
+### Winner 1
+
+*Scoring Round*: Savannah Ostrowski and Thomas Wouters advance to runoff
+with 341 and 303 stars.
+
+*Automatic Runoff*: Savannah Ostrowski is preferred over Thomas Wouters,
+37 to 19, with 32 voters showing equal support for both finalists.
+
+### Winner 2
+
+*Scoring Round*: Thomas Wouters and Yury Selivanov advance to runoff
+with 303 and 287 stars.
+
+*Automatic Runoff*: Thomas Wouters is preferred over Yury Selivanov, 36
+to 31, with 21 voters showing equal support for both finalists.
+
+### Winner 3
+
+*Scoring Round*: Yury Selivanov and Emma Smith advance to runoff with
+287 and 273 stars.
+
+*Automatic Runoff*: Emma Smith is preferred over Yury Selivanov, 36 to
+28, with 24 voters showing equal support for both finalists.
+
+### Winner 4
+
+*Scoring Round*: Yury Selivanov and Dino Viehland advance to runoff with
+287 and 243 stars.
+
+*Automatic Runoff*: Yury Selivanov is preferred over Dino Viehland, 44
+to 23, with 21 voters showing equal support for both finalists.
+
+### Winner 5
+
+*Scoring Round*: Dino Viehland and Michael Droettboom advance to runoff
+with 243 and 232 stars.
+
+*Automatic Runoff*: Dino Viehland wins against Michael Droettboom after
+a tiebreaker.
+
+1.  *Automatic Runoff*: Dino Viehland and Michael Droettboom are tied in
+    runoff with 34 voters preferring each and 20 voters showing equal
+    support for both finalists.
+2.  *Scoring Tiebreaker*: Dino Viehland wins against Michael Droettboom
+    with 243 stars to 232.
 
 # Complete Voter Roll
 
@@ -259,6 +322,7 @@ Jason R. Coombs
 Jelle Zijlstra
 Jeremy Hylton
 Jeremy Kloth
+Jesús Cea
 Joannah Nanjekye
 Julien Palard
 Karthikeyan Singaravelan
@@ -313,6 +377,7 @@ Vinay Sajip
 Xiang Zhang
 Yury Selivanov
 Zachary Ware
+Éric Araujo
 Łukasz Langa
 ```
 

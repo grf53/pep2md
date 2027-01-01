@@ -4,17 +4,24 @@ title: JSON Package Metadata
 author:
 - Emma Harper Smith <emma@python.org>
 discussions_to: https://discuss.python.org/t/105558
-status: Draft
+status: Withdrawn
 type: Standards Track
 topic: Packaging
 created: 18-Dec-2025
 post_history:
 - '`06-Jan-2026 <https://discuss.python.org/t/105558>`__'
-python_status: Draft
+python_status: Withdrawn
 url: https://peps.python.org/pep-0819/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0819.rst
-source_commit: 28958e540757cf04eee4ba88322d0825fb3dc306
+source_commit: 2bb7abc294e6dcd70a833c68c590f90aa60a1475
 ---
+
+::: withdrawn
+The consensus of the PEP discussion was to define a data model for core
+metadata and add email and JSON serializations of that data model. The
+author of this PEP does not currently have the time to update the PEP to
+reflect that.
+:::
 
 # Abstract
 

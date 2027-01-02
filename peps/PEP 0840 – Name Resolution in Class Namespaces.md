@@ -14,7 +14,7 @@ post_history:
 python_status: Draft
 url: https://peps.python.org/pep-0840/
 source_path: https://github.com/python/peps/blob/main/peps/pep-0840.rst
-source_commit: 5a565231da67114b17a12c96ac8dbeb1d754159b
+source_commit: d3cd1a68a4f9e1983f3411a14d9e0699d432e9b2
 ---
 
 # Abstract
@@ -27,8 +27,9 @@ are discussed.
 
 Name resolution in a class namespace uses a partial dynamic lookup. A
 name can be either local or global depending on whether an assignment to
-the name has occured during the exection of the class body. If a name is
-used before assignment, it will be looked up in globals (and builtins).
+the name has occurred during the execution of the class body. If a name
+is used before assignment, it will be looked up in globals (and
+builtins).
 
 If a class is defined within a function scope, a name may be resolved to
 the nearest enclosing scope. If name local to an enclosing scope, but
